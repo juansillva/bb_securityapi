@@ -19,41 +19,41 @@ enum NivelRisco {
 }
 
 model Usuario {
-  id                 Int       @id @default(autoincrement())
-  nome               String
-  email              String    @unique
-  senha_hash         String
-  consentimento_dados Boolean  @default(false)
-  data_criacao       DateTime  @default(now())
-  ultimo_acesso      DateTime?
+  id                   Int       @id @default(autoincrement())
+  nome                 String
+  email                String    @unique
+  senha_hash           String
+  consentimento_dados  Boolean   @default(false)
+  data_criacao         DateTime  @default(now())
+  ultimo_acesso        DateTime?
 
-  analises           Analise[]
+  analises             Analise[]
 }
 
 model Analise {
-  id            Int       @id @default(autoincrement())
-  usuario_id    Int
-  tipo          TipoAnalise
-  conteudo_texto String?
-  imagem_url    String?
-  data_analise  DateTime  @default(now())
+  id               Int       @id @default(autoincrement())
+  usuario_id       Int
+  tipo             TipoAnalise
+  descricao   String?
+  imagem_url       String?
+  data_analise     DateTime  @default(now())
 
-  usuario       Usuario   @relation(fields: [usuario_id], references: [id])
-  resultado     ResultadoAnalise?
-  ocr_texto     OCR_Texto?
-  golpes        Analise_Golpes[]
+  usuario          Usuario            @relation(fields: [usuario_id], references: [id])
+  resultado        ResultadoAnalise?
+  ocr_texto        OCR_Texto?
+  golpes           Analise_Golpes[]
 }
 
 model ResultadoAnalise {
-  id            Int       @id @default(autoincrement())
-  analise_id    Int       @unique
-  nivel_risco   NivelRisco
-  score_risco   Float
-  explicacao    String?
-  data_resultado DateTime @default(now())
+  id              Int       @id @default(autoincrement())
+  analise_id      Int       @unique
+  nivel_risco     NivelRisco
+  score_risco     Float
+  explicacao      String?
+  data_resultado  DateTime  @default(now())
 
-  analise       Analise   @relation(fields: [analise_id], references: [id])
-  motivos       Resultado_Motivos[]
+  analise         Analise              @relation(fields: [analise_id], references: [id])
+  motivos         Resultado_Motivos[]
 }
 
 model MotivoRisco {
@@ -64,41 +64,41 @@ model MotivoRisco {
 }
 
 model Resultado_Motivos {
-  resultado_id Int
-  motivo_id    Int
+  resultado_id  Int
+  motivo_id     Int
 
-  resultado    ResultadoAnalise @relation(fields: [resultado_id], references: [id])
-  motivo       MotivoRisco      @relation(fields: [motivo_id], references: [id])
+  resultado     ResultadoAnalise @relation(fields: [resultado_id], references: [id])
+  motivo        MotivoRisco      @relation(fields: [motivo_id], references: [id])
 
   @@id([resultado_id, motivo_id])
 }
 
 model GolpeBase {
-  id                 Int       @id @default(autoincrement())
-  descricao          String
-  tipo_golpe         String
-  padrao_texto       String?
-  nivel_risco_padrao NivelRisco
-  data_criacao       DateTime  @default(now())
+  id                    Int       @id @default(autoincrement())
+  descricao             String
+  tipo_golpe            String
+  padrao_texto          String?
+  nivel_risco_padrao    NivelRisco
+  data_criacao          DateTime  @default(now())
 
-  analises           Analise_Golpes[]
+  analises              Analise_Golpes[]
 }
 
 model Analise_Golpes {
-  analise_id  Int
-  golpe_id    Int
-  confianca_match Float
+  analise_id        Int
+  golpe_id          Int
+  confianca_match   Float
 
-  analise     Analise   @relation(fields: [analise_id], references: [id])
-  golpe       GolpeBase @relation(fields: [golpe_id], references: [id])
+  analise           Analise   @relation(fields: [analise_id], references: [id])
+  golpe             GolpeBase @relation(fields: [golpe_id], references: [id])
 
   @@id([analise_id, golpe_id])
 }
 
 model OCR_Texto {
-  id           Int    @id @default(autoincrement())
-  analise_id   Int    @unique
-  texto_extraido String
+  id               Int      @id @default(autoincrement())
+  analise_id       Int      @unique
+  texto_extraido   String
 
-  analise      Analise @relation(fields: [analise_id], references: [id])
+  analise          Analise  @relation(fields: [analise_id], references: [id])
 }
